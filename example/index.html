@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Memory SDK</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">≡</span><h1>Agent Memory <span>SDK</span></h1></header>
+  <main>
+    <aside aria-label="Memory collection">
+      <h2>Files</h2>
+      <label class="upload" id="drop-zone">
+        <strong>Add files</strong>
+        <small>Choose or drop PDFs and text files</small>
+        <input type="file" id="files" multiple accept=".pdf,.txt">
+      </label>
+      <p id="upload-status" role="status"></p>
+      <ul id="documents"></ul>
+      <section class="notes">
+        <h2>Saved memories</h2>
+        <ul id="memories"></ul>
+        <details id="note-editor">
+          <summary>Save a memory</summary>
+          <form id="note-form">
+            <label>Name<input name="key" required placeholder="Acme"></label>
+            <label>Memory<textarea name="text" required rows="3" placeholder="Acme refers to Acme Europe."></textarea></label>
+            <button class="primary">Save memory</button>
+          </form>
+        </details>
+        <p id="note-status" role="status"></p>
+      </section>
+    </aside>
+    <section class="chat" aria-label="Chat">
+      <div class="chat-head">
+        <div><h2>Chat</h2><small id="mode"></small></div>
+        <button id="new-chat" type="button">New chat</button>
+      </div>
+      <div class="conversation" id="conversation" role="log" aria-label="Conversation">
+        <div class="empty" id="empty">
+          <h3>Ask your collection</h3>
+          <p>Search your files and saved memories. Open a result to read the original passage.</p>
+        </div>
+      </div>
+      <form id="ask-form" class="composer">
+        <input name="question" required aria-label="Question" placeholder="Ask a question about your sources…" autocomplete="off">
+        <button class="primary" id="ask-button">Ask</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

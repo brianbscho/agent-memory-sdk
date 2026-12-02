@@ -1,0 +1,62 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #202d2a;
+  background: #f6f7f4;
+  line-height: 1.5;
+  --line: #d9dfd7;
+  --muted: #58695f;
+  --green: #205745;
+}
+* { box-sizing: border-box }
+body { max-width: 1120px; margin: 0 auto; padding: 0 32px 32px }
+header, .chat-head, .composer { display: flex; align-items: center; gap: 14px }
+header { height: 80px }
+h1, h2, h3, p { margin: 0 }
+h1 { font-size: 20px; letter-spacing: -.035em }
+h1 span, small, .empty p { color: var(--muted) }
+h1 span { font-weight: 400 }
+.mark { background: var(--green); color: white; width: 31px; height: 31px; border-radius: 7px; text-align: center; line-height: 27px; font-size: 28px }
+main { display: grid; grid-template-columns: 270px minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+aside { padding: 24px; background: #fafbf8; border-right: 1px solid var(--line) }
+h2 { font-size: 16px }
+.upload { position: relative; margin-top: 16px; padding: 18px 10px; display: grid; gap: 2px; text-align: center; border: 1px dashed #91a797; border-radius: 8px; cursor: pointer }
+.upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.upload:focus-within, .upload.drag { outline: 2px solid var(--green); background: #eef4ec }
+.upload strong, summary { color: var(--green); font-size: 14px }
+small { font-size: 12px }
+ul { list-style: none; margin: 12px 0; padding: 0 }
+li { border-bottom: 1px solid var(--line); padding: 8px 0; font-size: 14px; overflow-wrap: anywhere }
+.notes { margin-top: 30px }
+summary { cursor: pointer }
+#note-form, #note-form label { display: grid; gap: 6px }
+#note-form { gap: 10px; padding-top: 12px }
+#note-form label { font-size: 13px }
+input, textarea, button { font: inherit }
+input, textarea { min-width: 0; width: 100%; padding: 9px 10px; border: 1px solid #c5d0c7; border-radius: 6px; color: inherit }
+textarea { resize: vertical }
+button { border: 1px solid var(--line); background: white; color: inherit; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 14px }
+button:hover { background: #f0f4ee }
+button.primary { background: var(--green); color: white; border-color: var(--green) }
+button:disabled { opacity: .55; cursor: wait }
+[role=status]:not(:empty) { margin-top: 10px; font-size: 13px; white-space: pre-line }
+.chat { display: flex; flex-direction: column; min-width: 0; height: clamp(460px, 78vh, 840px) }
+.chat-head { justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line) }
+.conversation { flex: 1; min-height: 0; padding: 24px; overflow-y: auto; overflow-wrap: anywhere }
+.empty { height: 100%; display: grid; align-content: center; justify-items: center; text-align: center; gap: 6px }
+.empty h3 { font-family: Georgia, serif; font-size: 29px; font-weight: 500 }
+.empty p { max-width: 340px; font-size: 14px }
+article { margin-bottom: 20px; white-space: pre-wrap }
+article.user { margin-left: auto; width: fit-content; max-width: 85%; background: #eef3eb; padding: 9px 14px; border-radius: 9px }
+article details { margin-top: 8px; white-space: normal }
+article details p { white-space: pre-wrap; margin-top: 5px; border-left: 2px solid var(--line); padding-left: 12px; font-size: 14px }
+.composer { border-top: 1px solid var(--line); padding: 16px 24px; gap: 8px }
+.composer button { align-self: stretch; padding-inline: 18px }
+@media (max-width: 700px) {
+  body { padding: 0 12px 12px }
+  header { height: 58px }
+  main { grid-template-columns: 1fr }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px }
+  .notes { margin-top: 18px }
+  .chat { height: 65vh }
+  .conversation, .chat-head, .composer { padding: 14px }
+}
